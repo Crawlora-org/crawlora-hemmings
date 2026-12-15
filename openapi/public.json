@@ -1,0 +1,3225 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.AuctionLink": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.AuctionPage": {
+      "properties": {
+        "auction": {
+          "type": "string"
+        },
+        "auction_status": {
+          "$ref": "#/definitions/hemmings.AuctionStatus"
+        },
+        "description": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "introduction": {
+          "items": {
+            "$ref": "#/definitions/hemmings.AuctionSection"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/hemmings.AuctionSection"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "vehicle": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.AuctionSection": {
+      "properties": {
+        "content_html": {
+          "type": "string"
+        },
+        "details": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/hemmings.AuctionLink"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.AuctionStatus": {
+      "properties": {
+        "automobilia": {
+          "type": "integer"
+        },
+        "category": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "has_reserve": {
+          "type": "boolean"
+        },
+        "is_sold": {
+          "type": "boolean"
+        },
+        "reserve_met": {
+          "type": "boolean"
+        },
+        "reserve_status": {
+          "type": "string"
+        },
+        "sold_at": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.BrowseLink": {
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.CatalogItem": {
+      "properties": {
+        "make": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.CatalogPage": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/definitions/hemmings.CatalogItem"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Club": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "club_id": {
+          "type": "integer"
+        },
+        "contact": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "fax": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/hemmings.LabeledField"
+          },
+          "type": "array"
+        },
+        "make": {
+          "type": "string"
+        },
+        "members": {
+          "type": "integer"
+        },
+        "model": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.ClubSummary": {
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "club_id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "national": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.ClubsPage": {
+      "properties": {
+        "clubs": {
+          "items": {
+            "$ref": "#/definitions/hemmings.ClubSummary"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "order_by": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/hemmings.SortOption"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.DealerDirectory": {
+      "properties": {
+        "dealers": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "order_by": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "previous_page": {
+          "type": "integer"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/hemmings.DealerDirectorySort"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.DealerDirectorySort": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.DealerShowroom": {
+      "properties": {
+        "featured": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "spotlight": {
+          "$ref": "#/definitions/hemmings.DealerSpotlight"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.DealerSpotlight": {
+      "properties": {
+        "dealer": {
+          "$ref": "#/definitions/hemmings.BrowseLink"
+        },
+        "listings": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Event": {
+      "properties": {
+        "auction_id": {
+          "type": "integer"
+        },
+        "auction_url": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "day": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/hemmings.LabeledField"
+          },
+          "type": "array"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "location_lines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "month": {
+          "type": "string"
+        },
+        "registration": {
+          "$ref": "#/definitions/hemmings.EventRegistration"
+        },
+        "schedule": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "weekday": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventFilters": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "category_values": {
+          "items": {
+            "$ref": "#/definitions/hemmings.SortOption"
+          },
+          "type": "array"
+        },
+        "default_sort": {
+          "type": "string"
+        },
+        "region_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/hemmings.SortOption"
+          },
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventRegistration": {
+      "properties": {
+        "links": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Link"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventSummary": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "dates": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "location": {
+          "type": "string"
+        },
+        "start_date": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "weekday": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.EventsPage": {
+      "properties": {
+        "events": {
+          "items": {
+            "$ref": "#/definitions/hemmings.EventSummary"
+          },
+          "type": "array"
+        },
+        "has_more": {
+          "type": "boolean"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Facet": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Filters": {
+      "properties": {
+        "browse_scopes": {
+          "items": {
+            "$ref": "#/definitions/hemmings.BrowseLink"
+          },
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "country_labels": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "distance_miles": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "listing_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "navigation": {
+          "type": "object"
+        },
+        "page_sizes": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "seller_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "statuses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "transmissions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "years": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.LabeledField": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Link": {
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MetroDirectory": {
+      "properties": {
+        "regions": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.Museum": {
+      "properties": {
+        "address": {
+          "type": "string"
+        },
+        "admission": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "fax": {
+          "type": "string"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/definitions/hemmings.LabeledField"
+          },
+          "type": "array"
+        },
+        "museum_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "open_hours": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "zip": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MuseumFilters": {
+      "properties": {
+        "countries": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "makes": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "regions": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        },
+        "states": {
+          "items": {
+            "$ref": "#/definitions/hemmings.Facet"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MuseumSummary": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "museum_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.MuseumsPage": {
+      "properties": {
+        "has_more": {
+          "type": "boolean"
+        },
+        "museums": {
+          "items": {
+            "$ref": "#/definitions/hemmings.MuseumSummary"
+          },
+          "type": "array"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "total_pages": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.PartLink": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.PartListing": {
+      "properties": {
+        "details": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "id": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/hemmings.PartLink"
+          },
+          "type": "array"
+        },
+        "photo_count": {
+          "type": "integer"
+        },
+        "price_text": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "thumbnail": {
+          "type": "string"
+        },
+        "thumbnail_alt": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.PartnerAuction": {
+      "properties": {
+        "auction_id": {
+          "type": "integer"
+        },
+        "auction_location": {
+          "type": "string"
+        },
+        "countOfAds": {
+          "type": "integer"
+        },
+        "details": {
+          "type": "string"
+        },
+        "event_id": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "integer"
+        },
+        "listing_date": {
+          "type": "string"
+        },
+        "listing_email": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "integer"
+        },
+        "listing_name": {
+          "type": "string"
+        },
+        "listing_phone": {
+          "type": "string"
+        },
+        "listing_time": {
+          "type": "string"
+        },
+        "listing_url": {
+          "type": "string"
+        },
+        "listings_url": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "location_city": {
+          "type": "string"
+        },
+        "location_country": {
+          "type": "string"
+        },
+        "location_state": {
+          "type": "string"
+        },
+        "location_zip": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "num_days": {
+          "type": "integer"
+        },
+        "sampleAds": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.PartsFilters": {
+      "properties": {
+        "facets": {
+          "type": "object"
+        },
+        "selected": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "sort_options": {
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.PartsPage": {
+      "properties": {
+        "metadata": {
+          "type": "object"
+        },
+        "next_page": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "parts": {
+          "items": {
+            "$ref": "#/definitions/hemmings.PartListing"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.PriceGuideSummary": {
+      "properties": {
+        "ad_count": {
+          "type": "integer"
+        },
+        "ad_count_text": {
+          "type": "string"
+        },
+        "average_asking_price": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "highest_asking_price": {
+          "type": "string"
+        },
+        "lowest_asking_price": {
+          "type": "string"
+        },
+        "window_years": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.SortOption": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "hemmings.sourceObject": {
+      "additionalProperties": {},
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/hemmings/auctions/lookup": {
+      "get": {
+        "description": "Get a public vehicle or automobilia auction lot. Returns the published lot summary, introduction, section images, vehicle specifications, and native auction status, categories and reserve fields when available.",
+        "operationId": "hemmings-auction",
+        "parameters": [
+          {
+            "description": "Canonical auction slug ending in its numeric ID",
+            "in": "query",
+            "name": "auction",
+            "required": true,
+            "type": "string",
+            "x-example": "2009-heuer-other-indian-wells-ca-149568"
+          },
+          {
+            "description": "Use sold for the published sold-lot path",
+            "enum": [
+              "sold"
+            ],
+            "in": "query",
+            "name": "state",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.AuctionPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings auction lot overview",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/auctions/partners": {
+      "get": {
+        "description": "Read the published classic car auction calendar with event dates, locations, partner links, and listing previews. Use the event id with hemmings-search to retrieve its first page of classifieds.",
+        "operationId": "hemmings-partner-auctions",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/definitions/hemmings.PartnerAuction"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List upcoming Hemmings partner auctions",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/auctions/sold": {
+      "get": {
+        "description": "Read the first published snapshot of the sold auctions archive, including sale records and the source archive count.",
+        "operationId": "hemmings-sold-auctions",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Hemmings sold auctions snapshot",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/catalog": {
+      "get": {
+        "description": "List the makes in the public vehicle sitemap. Supply a make to return its published model and year URLs in source order. Supply a model with its make to return only that model's entries. The sitemap catalogs URLs and can include combinations with zero active listings.",
+        "operationId": "hemmings-catalog",
+        "parameters": [
+          {
+            "description": "Canonical Hemmings make slug, such as ford or abbott-detroit",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          },
+          {
+            "description": "Canonical Hemmings model slug, such as mustang. Requires make",
+            "in": "query",
+            "name": "model",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.CatalogPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Hemmings makes, models, and years",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/clubs": {
+      "get": {
+        "description": "List one page (20 rows) of the public Hemmings car club directory with club id, name, national/international flag and city/state, plus the total match count. Filter by make and model slug (from hemmings-catalog), state or club name text and sort by club name or city.",
+        "operationId": "hemmings-clubs",
+        "parameters": [
+          {
+            "description": "Make slug from hemmings-catalog",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "ford"
+          },
+          {
+            "description": "Model slug; requires make",
+            "in": "query",
+            "name": "model",
+            "type": "string",
+            "x-example": "mustang"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MI"
+          },
+          {
+            "description": "Club name text",
+            "in": "query",
+            "name": "club_name",
+            "type": "string",
+            "x-example": "mustang"
+          },
+          {
+            "description": "Sort column",
+            "enum": [
+              "clubname",
+              "city"
+            ],
+            "in": "query",
+            "name": "order_by",
+            "type": "string"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.ClubsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Hemmings car club directory",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/clubs/lookup": {
+      "get": {
+        "description": "Get one club's public Hemmings directory entry: name, address, city, state, zip, country, phone, fax, contact person, club type, member count, make and model, plus every label/value row the page shows. Unknown ids return 404.",
+        "operationId": "hemmings-club",
+        "parameters": [
+          {
+            "description": "Club id from hemmings-clubs",
+            "in": "query",
+            "name": "club_id",
+            "required": true,
+            "type": "string",
+            "x-example": "1429528"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Club"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings car club",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/dealers": {
+      "get": {
+        "description": "List the public dealer directory with native dealer records, inventory slugs, and previous and next page numbers. Use an inventory slug with Hemmings classifieds search.",
+        "operationId": "hemmings-dealers",
+        "parameters": [
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Dealer directory ordering",
+            "enum": [
+              "title__asc",
+              "title__desc",
+              "inventory_count__desc",
+              "inventory_count__asc"
+            ],
+            "in": "query",
+            "name": "order_by",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.DealerDirectory"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the Hemmings dealer directory",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/dealers/by-location": {
+      "get": {
+        "description": "Search the native dealer location panel by its published location text selector. Returns the source total and all dealer records in the response. Use a returned Hemmings dealer slug to browse inventory.",
+        "operationId": "hemmings-dealers-by-location",
+        "parameters": [
+          {
+            "description": "Place text, such as Detroit, MI",
+            "in": "query",
+            "name": "location",
+            "required": true,
+            "type": "string",
+            "x-example": "Detroit, MI"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find Hemmings dealers by location",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/dealers/showroom": {
+      "get": {
+        "description": "Get the source spotlight dealer link, spotlight classifieds, and featured dealer records with their published vehicle previews. Use a dealer slug with Hemmings classifieds search to browse inventory.",
+        "operationId": "hemmings-dealer-showroom",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.DealerShowroom"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Read the Hemmings dealer showroom",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/events": {
+      "get": {
+        "description": "List one page of the public Hemmings events calendar: car shows, swap meets, auctions, conventions and other collector-car events with listing id, title, start date, date range, location, event type and description. Filter by date range, event type, state or region and sort by date or state; discover live facet counts with hemmings-events-filters.",
+        "operationId": "hemmings-events",
+        "parameters": [
+          {
+            "description": "First event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2027-01-01"
+          },
+          {
+            "description": "Last event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2027-03-31"
+          },
+          {
+            "description": "Event type",
+            "enum": [
+              "auction",
+              "car show",
+              "convention",
+              "flea market",
+              "other",
+              "swap meet",
+              "toy show",
+              "truck show"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "PA"
+          },
+          {
+            "description": "Region",
+            "enum": [
+              "Mid-Atlantic",
+              "Midwest",
+              "New England",
+              "South",
+              "Southwest",
+              "West"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          },
+          {
+            "default": "date",
+            "description": "Sort order",
+            "enum": [
+              "date",
+              "state"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.EventsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings calendar events",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/events/filters": {
+      "get": {
+        "description": "List the events calendar's live event-type, state and region facets with counts for an optional date range or filter scope, plus every accepted category, region and sort value for hemmings-events.",
+        "operationId": "hemmings-events-filters",
+        "parameters": [
+          {
+            "description": "First event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "start_date",
+            "type": "string",
+            "x-example": "2027-01-01"
+          },
+          {
+            "description": "Last event date, YYYY-MM-DD",
+            "in": "query",
+            "name": "end_date",
+            "type": "string",
+            "x-example": "2027-12-31"
+          },
+          {
+            "description": "Event type",
+            "enum": [
+              "auction",
+              "car show",
+              "convention",
+              "flea market",
+              "other",
+              "swap meet",
+              "toy show",
+              "truck show"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Two-letter state or province code",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "PA"
+          },
+          {
+            "description": "Region",
+            "enum": [
+              "Mid-Atlantic",
+              "Midwest",
+              "New England",
+              "South",
+              "Southwest",
+              "West"
+            ],
+            "in": "query",
+            "name": "region",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.EventFilters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings calendar filters",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/events/lookup": {
+      "get": {
+        "description": "Get one public Hemmings calendar listing: title, date badge, schedule, full description, when, location lines, cost, registration text and links (including any organizer contact text) and the linked auction showroom id. Unknown or expired listings return 404.",
+        "operationId": "hemmings-event",
+        "parameters": [
+          {
+            "description": "Calendar listing id from hemmings-events",
+            "in": "query",
+            "name": "listing_id",
+            "required": true,
+            "type": "string",
+            "x-example": "66856"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Event"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings calendar event",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/listings/filters": {
+      "get": {
+        "description": "List the supported category, transmission, condition, seller type, buying format, status and sort values used by Hemmings search. Returns year, distance, and page-size choices, along with the published country label vocabulary, browse scopes, and navigation links when available. Supply a make and optionally a model to discover scoped browse links.",
+        "operationId": "hemmings-filters",
+        "parameters": [
+          {
+            "description": "Native Hemmings metro browse slug",
+            "in": "query",
+            "name": "metro",
+            "type": "string"
+          },
+          {
+            "description": "Native category-page slug distinct from the category facet",
+            "in": "query",
+            "name": "browse_category",
+            "type": "string"
+          },
+          {
+            "description": "Native dealer-page slug",
+            "in": "query",
+            "name": "dealer",
+            "type": "string"
+          },
+          {
+            "description": "Canonical Hemmings make slug",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          },
+          {
+            "description": "Canonical model slug under the selected make",
+            "in": "query",
+            "name": "model",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Filters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Hemmings classifieds filter values",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/listings/lookup": {
+      "get": {
+        "description": "Get the public Car record for a vehicle listing. The result includes the source vehicle identity, specifications, and published sales offer where available. Supply the listing slug and numeric suffix from the Hemmings URL.",
+        "operationId": "hemmings-listing",
+        "parameters": [
+          {
+            "description": "Canonical listing slug ending in its numeric listing ID",
+            "in": "query",
+            "name": "listing",
+            "required": true,
+            "type": "string",
+            "x-example": "1941-cadillac-series-62-pittsburgh-pa-2881268"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings vehicle listing",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/listings/search": {
+      "get": {
+        "description": "Search public vehicle listings. Use make and model slugs, year and price bounds, repeated native category or buying-format filters, vehicle condition, seller and available listing status. Returns the source listing rows, counts, selected parameters and paging fields. Choose at most one metro, category page, dealer, or partner auction scope.",
+        "operationId": "hemmings-search",
+        "parameters": [
+          {
+            "description": "Native Hemmings metro browse slug",
+            "in": "query",
+            "name": "metro",
+            "type": "string"
+          },
+          {
+            "description": "Native category-page slug distinct from the category facet",
+            "in": "query",
+            "name": "browse_category",
+            "type": "string"
+          },
+          {
+            "description": "Native dealer-page slug",
+            "in": "query",
+            "name": "dealer",
+            "type": "string"
+          },
+          {
+            "description": "Event id from hemmings-partner-auctions. Supports the first page only and must be used without other filters",
+            "in": "query",
+            "minimum": 1,
+            "name": "auction_id",
+            "type": "integer"
+          },
+          {
+            "description": "Search text",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "description": "Canonical Hemmings make slug from hemmings-catalog",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          },
+          {
+            "description": "Canonical model slug under the selected make, from hemmings-catalog",
+            "in": "query",
+            "name": "model",
+            "type": "string"
+          },
+          {
+            "description": "Exact year across all makes or within a selected make or model. Cannot be combined with year bounds",
+            "in": "query",
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "description": "Minimum model year",
+            "in": "query",
+            "name": "min_year",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum model year",
+            "in": "query",
+            "name": "max_year",
+            "type": "integer"
+          },
+          {
+            "description": "Minimum asking price in whole dollars",
+            "in": "query",
+            "name": "min_price",
+            "type": "integer"
+          },
+          {
+            "description": "Maximum asking price in whole dollars",
+            "in": "query",
+            "name": "max_price",
+            "type": "integer"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat for each native category",
+            "in": "query",
+            "items": {
+              "enum": [
+                "exotics",
+                "classics",
+                "muscle-cars",
+                "trucks-suv",
+                "motorcycles",
+                "performance-cars",
+                "restomods-customs"
+              ],
+              "type": "string"
+            },
+            "name": "category",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat for each native transmission type",
+            "in": "query",
+            "items": {
+              "enum": [
+                "auto",
+                "manual"
+              ],
+              "type": "string"
+            },
+            "name": "transmission_type",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat for each native seller type",
+            "in": "query",
+            "items": {
+              "enum": [
+                "private_seller",
+                "dealer"
+              ],
+              "type": "string"
+            },
+            "name": "seller_type",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat for each native condition",
+            "in": "query",
+            "items": {
+              "enum": [
+                "excellent",
+                "fair",
+                "good",
+                "mint",
+                "project"
+              ],
+              "type": "string"
+            },
+            "name": "condition",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat for each native buying format",
+            "in": "query",
+            "items": {
+              "enum": [
+                "auction",
+                "hemmings_auctions_only",
+                "hemmings_auctions_no_reserve",
+                "hemmings_auctions_reserve_met",
+                "classified",
+                "make_offer"
+              ],
+              "type": "string"
+            },
+            "name": "listing_type",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat for each native listing status",
+            "in": "query",
+            "items": {
+              "enum": [
+                "available",
+                "sold"
+              ],
+              "type": "string"
+            },
+            "name": "listing_status",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat the exact country labels from hemmings-filters, such as United States or Canada",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "country",
+            "type": "array"
+          },
+          {
+            "description": "ZIP or postal code for the location filter",
+            "in": "query",
+            "name": "zip",
+            "type": "string"
+          },
+          {
+            "description": "Distance in miles from zip. Requires zip",
+            "enum": [
+              10,
+              50,
+              100,
+              250,
+              500,
+              1500
+            ],
+            "in": "query",
+            "name": "distance",
+            "type": "integer"
+          },
+          {
+            "description": "Require a listing photo",
+            "in": "query",
+            "name": "images_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Require an advertised price",
+            "in": "query",
+            "name": "prices_only",
+            "type": "boolean"
+          },
+          {
+            "description": "Ordering by recommendation, popularity, listing date, current price, or model year",
+            "enum": [
+              "recommended",
+              "most_popular",
+              "newest",
+              "oldest",
+              "price_asc",
+              "price_desc",
+              "year_asc",
+              "year_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "description": "Results per page",
+            "enum": [
+              30,
+              60,
+              90
+            ],
+            "in": "query",
+            "name": "per_page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Hemmings classifieds",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/listings/sold": {
+      "get": {
+        "description": "Read the first published page of sold vehicle classifieds and its source count. Preserves the native listing and status fields.",
+        "operationId": "hemmings-sold-classifieds",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Hemmings sold classifieds snapshot",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/metros": {
+      "get": {
+        "description": "Discover the cities published in Hemmings' Shop by City directory, preserving the native region names, grouped link columns, and city URLs. Use a city URL's final segment as the metro selector for classifieds search.",
+        "operationId": "hemmings-metros",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.MetroDirectory"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings metro groups and city selectors",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/museums": {
+      "get": {
+        "description": "List one page (15 rows) of the public Hemmings car museum directory with museum id, name, location and description excerpt. Filter by keyword, museum name, featured make, state, country or region using the facet values from hemmings-museums-filters.",
+        "operationId": "hemmings-museums",
+        "parameters": [
+          {
+            "description": "Keyword",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "tucker"
+          },
+          {
+            "description": "Museum name text",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "gilmore"
+          },
+          {
+            "description": "Featured-make facet value",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "Ford"
+          },
+          {
+            "description": "State facet value",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MI"
+          },
+          {
+            "description": "Country facet value",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "GB"
+          },
+          {
+            "description": "Region facet value",
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "Midwest"
+          },
+          {
+            "description": "Page number starting at 1",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.MuseumsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Hemmings car museum directory",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/museums/filters": {
+      "get": {
+        "description": "List the museum directory's country, state, region and featured-make facets with counts, optionally scoped by the same filters hemmings-museums takes. Use a facet value as that filter.",
+        "operationId": "hemmings-museums-filters",
+        "parameters": [
+          {
+            "description": "Keyword",
+            "in": "query",
+            "name": "keyword",
+            "type": "string",
+            "x-example": "tucker"
+          },
+          {
+            "description": "Museum name text",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "gilmore"
+          },
+          {
+            "description": "Featured-make facet value",
+            "in": "query",
+            "name": "make",
+            "type": "string",
+            "x-example": "Ford"
+          },
+          {
+            "description": "State facet value",
+            "in": "query",
+            "name": "state",
+            "type": "string",
+            "x-example": "MI"
+          },
+          {
+            "description": "Country facet value",
+            "in": "query",
+            "name": "country",
+            "type": "string",
+            "x-example": "US"
+          },
+          {
+            "description": "Region facet value",
+            "in": "query",
+            "name": "region",
+            "type": "string",
+            "x-example": "Midwest"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.MuseumFilters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Hemmings museum directory filters",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/museums/lookup": {
+      "get": {
+        "description": "Get one museum's public Hemmings directory entry: name, address, city, state, zip, country, phone, fax, e-mail, website, open hours, admission and description, plus every label/value row the page shows. Unknown ids return 404.",
+        "operationId": "hemmings-museum",
+        "parameters": [
+          {
+            "description": "Museum id from hemmings-museums",
+            "in": "query",
+            "name": "museum_id",
+            "required": true,
+            "type": "string",
+            "x-example": "12510"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.Museum"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Hemmings car museum",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/parts/filters": {
+      "get": {
+        "description": "Read native facet values, counts, and sort options for the public parts storefront. Scope them by keyword, category, vehicle, seller, condition, or purchase format. Use a category or make to discover dependent choices when the source offers them.",
+        "operationId": "hemmings-parts-filters",
+        "parameters": [
+          {
+            "description": "Part keyword scope",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "description": "Category slug from the native parts facets",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Subcategory slug from the selected category's facets. Requires category",
+            "in": "query",
+            "name": "sub_category",
+            "type": "string"
+          },
+          {
+            "description": "Make slug from the native parts facets",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          },
+          {
+            "description": "Model slug from the selected make's facets. Requires make",
+            "in": "query",
+            "name": "model",
+            "type": "string"
+          },
+          {
+            "description": "Seller ID from a published seller link",
+            "in": "query",
+            "name": "listing_seller_id",
+            "type": "string"
+          },
+          {
+            "description": "Seller type",
+            "enum": [
+              "dealer",
+              "private_seller"
+            ],
+            "in": "query",
+            "name": "seller_type",
+            "type": "string"
+          },
+          {
+            "description": "Part condition",
+            "enum": [
+              "New",
+              "New Old Stock",
+              "Refurbished",
+              "Used"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          },
+          {
+            "description": "True for Purchase Now, false for Other",
+            "in": "query",
+            "name": "is_buynow",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.PartsFilters"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Hemmings parts search filters",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/parts/lookup": {
+      "get": {
+        "description": "Read the native listing linked from Hemmings parts search, including the part description, category, application, seller, images, quantity, price, and available shipping or purchasing fields.",
+        "operationId": "hemmings-part",
+        "parameters": [
+          {
+            "description": "Published Hemmings part URL from parts search",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string",
+            "x-example": "https://www.hemmings.com/parts/item/other/all/1951-holley-carburetor/29071.html"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up a Hemmings parts listing",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/parts/search": {
+      "get": {
+        "description": "Search the public parts catalog by keyword, category, subcategory, make, model, seller, condition, or purchase format. Includes source facets, sort choices, and continuation.",
+        "operationId": "hemmings-parts",
+        "parameters": [
+          {
+            "description": "Part keyword search",
+            "in": "query",
+            "name": "q",
+            "type": "string"
+          },
+          {
+            "description": "Category slug from the native parts facets",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Subcategory slug from the selected category's facets",
+            "in": "query",
+            "name": "sub_category",
+            "type": "string"
+          },
+          {
+            "description": "Make slug from the native parts facets",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          },
+          {
+            "description": "Model slug from the selected make's facets",
+            "in": "query",
+            "name": "model",
+            "type": "string"
+          },
+          {
+            "description": "Seller ID from a published seller link",
+            "in": "query",
+            "name": "listing_seller_id",
+            "type": "string"
+          },
+          {
+            "description": "Seller type",
+            "enum": [
+              "dealer",
+              "private_seller"
+            ],
+            "in": "query",
+            "name": "seller_type",
+            "type": "string"
+          },
+          {
+            "description": "Part condition",
+            "enum": [
+              "New",
+              "New Old Stock",
+              "Refurbished",
+              "Used"
+            ],
+            "in": "query",
+            "name": "condition",
+            "type": "string"
+          },
+          {
+            "description": "True for Purchase Now, false for Other",
+            "in": "query",
+            "name": "is_buynow",
+            "type": "boolean"
+          },
+          {
+            "description": "Published parts sort",
+            "enum": [
+              "recommended",
+              "date_new_to_old",
+              "date_old_to_new",
+              "price_low_to_high",
+              "price_high_to_low",
+              "price_shipping_low_to_high",
+              "price_shipping_high_to_low"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "One-based page number",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.PartsPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Hemmings collector parts",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/price-guide": {
+      "get": {
+        "description": "Get the advertised ad count, lookback window and low, high and average asking prices. Filter by any combination of year and make. Add a model under its make. Omit all filters for the price guide's overall summary. Discover make and model values with hemmings-price-guide-selectors.",
+        "operationId": "hemmings-price-guide",
+        "parameters": [
+          {
+            "description": "Vehicle model year. Omit to include all years.",
+            "in": "query",
+            "maximum": 9999,
+            "minimum": 1,
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "description": "Exact price guide make value. Omit to include all makes.",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          },
+          {
+            "description": "Exact model value under the selected make. Requires make.",
+            "in": "query",
+            "name": "model",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/hemmings.PriceGuideSummary"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Hemmings historic asking prices",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    },
+    "/hemmings/price-guide/selectors": {
+      "get": {
+        "description": "Omit make to list the price guide makes or supply an exact make value to list its models. The reply preserves the original selector records, including any blank placeholder. An unrecognized make can return an empty list.",
+        "operationId": "hemmings-price-guide-selectors",
+        "parameters": [
+          {
+            "description": "Exact price guide make value, such as ford or abbott_detroit",
+            "in": "query",
+            "name": "make",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/definitions/hemmings.sourceObject"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Hemmings price guide makes and models",
+        "tags": [
+          "hemmings"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "hemmings"
+    }
+  ]
+}
