@@ -1,0 +1,1950 @@
+{
+  "platform": "hemmings",
+  "operationCount": 25,
+  "operationIds": [
+    "hemmings-auction",
+    "hemmings-catalog",
+    "hemmings-club",
+    "hemmings-clubs",
+    "hemmings-dealer-showroom",
+    "hemmings-dealers",
+    "hemmings-dealers-by-location",
+    "hemmings-event",
+    "hemmings-events",
+    "hemmings-events-filters",
+    "hemmings-filters",
+    "hemmings-listing",
+    "hemmings-metros",
+    "hemmings-museum",
+    "hemmings-museums",
+    "hemmings-museums-filters",
+    "hemmings-part",
+    "hemmings-partner-auctions",
+    "hemmings-parts",
+    "hemmings-parts-filters",
+    "hemmings-price-guide",
+    "hemmings-price-guide-selectors",
+    "hemmings-search",
+    "hemmings-sold-auctions",
+    "hemmings-sold-classifieds"
+  ],
+  "methods": {
+    "auction": "hemmings-auction",
+    "partner_auctions": "hemmings-partner-auctions",
+    "sold_auctions": "hemmings-sold-auctions",
+    "catalog": "hemmings-catalog",
+    "clubs": "hemmings-clubs",
+    "club": "hemmings-club",
+    "dealers": "hemmings-dealers",
+    "dealers_by_location": "hemmings-dealers-by-location",
+    "dealer_showroom": "hemmings-dealer-showroom",
+    "events": "hemmings-events",
+    "events_filters": "hemmings-events-filters",
+    "event": "hemmings-event",
+    "filters": "hemmings-filters",
+    "listing": "hemmings-listing",
+    "search": "hemmings-search",
+    "sold_classifieds": "hemmings-sold-classifieds",
+    "metros": "hemmings-metros",
+    "museums": "hemmings-museums",
+    "museums_filters": "hemmings-museums-filters",
+    "museum": "hemmings-museum",
+    "parts_filters": "hemmings-parts-filters",
+    "part": "hemmings-part",
+    "parts": "hemmings-parts",
+    "price_guide": "hemmings-price-guide",
+    "price_guide_selectors": "hemmings-price-guide-selectors"
+  },
+  "operations": {
+    "hemmings-auction": {
+      "id": "hemmings-auction",
+      "method": "GET",
+      "path": "/hemmings/auctions/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "auction",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sold"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical auction slug ending in its numeric ID",
+          "in": "query",
+          "name": "auction",
+          "required": true,
+          "type": "string",
+          "x-example": "2009-heuer-other-indian-wells-ca-149568"
+        },
+        {
+          "description": "Use sold for the published sold-lot path",
+          "enum": [
+            "sold"
+          ],
+          "in": "query",
+          "name": "state",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-partner-auctions": {
+      "id": "hemmings-partner-auctions",
+      "method": "GET",
+      "path": "/hemmings/auctions/partners",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-sold-auctions": {
+      "id": "hemmings-sold-auctions",
+      "method": "GET",
+      "path": "/hemmings/auctions/sold",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-catalog": {
+      "id": "hemmings-catalog",
+      "method": "GET",
+      "path": "/hemmings/catalog",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical Hemmings make slug, such as ford or abbott-detroit",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "description": "Canonical Hemmings model slug, such as mustang. Requires make",
+          "in": "query",
+          "name": "model",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-clubs": {
+      "id": "hemmings-clubs",
+      "method": "GET",
+      "path": "/hemmings/clubs",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "club_name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "clubname",
+            "city"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Make slug from hemmings-catalog",
+          "in": "query",
+          "name": "make",
+          "type": "string",
+          "x-example": "ford"
+        },
+        {
+          "description": "Model slug; requires make",
+          "in": "query",
+          "name": "model",
+          "type": "string",
+          "x-example": "mustang"
+        },
+        {
+          "description": "Two-letter state or province code",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "MI"
+        },
+        {
+          "description": "Club name text",
+          "in": "query",
+          "name": "club_name",
+          "type": "string",
+          "x-example": "mustang"
+        },
+        {
+          "description": "Sort column",
+          "enum": [
+            "clubname",
+            "city"
+          ],
+          "in": "query",
+          "name": "order_by",
+          "type": "string"
+        },
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-club": {
+      "id": "hemmings-club",
+      "method": "GET",
+      "path": "/hemmings/clubs/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "club_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Club id from hemmings-clubs",
+          "in": "query",
+          "name": "club_id",
+          "required": true,
+          "type": "string",
+          "x-example": "1429528"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-dealers": {
+      "id": "hemmings-dealers",
+      "method": "GET",
+      "path": "/hemmings/dealers",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "title__asc",
+            "title__desc",
+            "inventory_count__desc",
+            "inventory_count__asc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Dealer directory ordering",
+          "enum": [
+            "title__asc",
+            "title__desc",
+            "inventory_count__desc",
+            "inventory_count__asc"
+          ],
+          "in": "query",
+          "name": "order_by",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-dealers-by-location": {
+      "id": "hemmings-dealers-by-location",
+      "method": "GET",
+      "path": "/hemmings/dealers/by-location",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "location",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Place text, such as Detroit, MI",
+          "in": "query",
+          "name": "location",
+          "required": true,
+          "type": "string",
+          "x-example": "Detroit, MI"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-dealer-showroom": {
+      "id": "hemmings-dealer-showroom",
+      "method": "GET",
+      "path": "/hemmings/dealers/showroom",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-events": {
+      "id": "hemmings-events",
+      "method": "GET",
+      "path": "/hemmings/events",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "start_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "auction",
+            "car show",
+            "convention",
+            "flea market",
+            "other",
+            "swap meet",
+            "toy show",
+            "truck show"
+          ]
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Mid-Atlantic",
+            "Midwest",
+            "New England",
+            "South",
+            "Southwest",
+            "West"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "date",
+            "state"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "First event date, YYYY-MM-DD",
+          "in": "query",
+          "name": "start_date",
+          "type": "string",
+          "x-example": "2027-01-01"
+        },
+        {
+          "description": "Last event date, YYYY-MM-DD",
+          "in": "query",
+          "name": "end_date",
+          "type": "string",
+          "x-example": "2027-03-31"
+        },
+        {
+          "description": "Event type",
+          "enum": [
+            "auction",
+            "car show",
+            "convention",
+            "flea market",
+            "other",
+            "swap meet",
+            "toy show",
+            "truck show"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Two-letter state or province code",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "PA"
+        },
+        {
+          "description": "Region",
+          "enum": [
+            "Mid-Atlantic",
+            "Midwest",
+            "New England",
+            "South",
+            "Southwest",
+            "West"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string"
+        },
+        {
+          "default": "date",
+          "description": "Sort order",
+          "enum": [
+            "date",
+            "state"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-events-filters": {
+      "id": "hemmings-events-filters",
+      "method": "GET",
+      "path": "/hemmings/events/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "start_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "end_date",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "auction",
+            "car show",
+            "convention",
+            "flea market",
+            "other",
+            "swap meet",
+            "toy show",
+            "truck show"
+          ]
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "Mid-Atlantic",
+            "Midwest",
+            "New England",
+            "South",
+            "Southwest",
+            "West"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "First event date, YYYY-MM-DD",
+          "in": "query",
+          "name": "start_date",
+          "type": "string",
+          "x-example": "2027-01-01"
+        },
+        {
+          "description": "Last event date, YYYY-MM-DD",
+          "in": "query",
+          "name": "end_date",
+          "type": "string",
+          "x-example": "2027-12-31"
+        },
+        {
+          "description": "Event type",
+          "enum": [
+            "auction",
+            "car show",
+            "convention",
+            "flea market",
+            "other",
+            "swap meet",
+            "toy show",
+            "truck show"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Two-letter state or province code",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "PA"
+        },
+        {
+          "description": "Region",
+          "enum": [
+            "Mid-Atlantic",
+            "Midwest",
+            "New England",
+            "South",
+            "Southwest",
+            "West"
+          ],
+          "in": "query",
+          "name": "region",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-event": {
+      "id": "hemmings-event",
+      "method": "GET",
+      "path": "/hemmings/events/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "listing_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Calendar listing id from hemmings-events",
+          "in": "query",
+          "name": "listing_id",
+          "required": true,
+          "type": "string",
+          "x-example": "66856"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-filters": {
+      "id": "hemmings-filters",
+      "method": "GET",
+      "path": "/hemmings/listings/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "metro",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "browse_category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "dealer",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native Hemmings metro browse slug",
+          "in": "query",
+          "name": "metro",
+          "type": "string"
+        },
+        {
+          "description": "Native category-page slug distinct from the category facet",
+          "in": "query",
+          "name": "browse_category",
+          "type": "string"
+        },
+        {
+          "description": "Native dealer-page slug",
+          "in": "query",
+          "name": "dealer",
+          "type": "string"
+        },
+        {
+          "description": "Canonical Hemmings make slug",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "description": "Canonical model slug under the selected make",
+          "in": "query",
+          "name": "model",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-listing": {
+      "id": "hemmings-listing",
+      "method": "GET",
+      "path": "/hemmings/listings/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "listing",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical listing slug ending in its numeric listing ID",
+          "in": "query",
+          "name": "listing",
+          "required": true,
+          "type": "string",
+          "x-example": "1941-cadillac-series-62-pittsburgh-pa-2881268"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-search": {
+      "id": "hemmings-search",
+      "method": "GET",
+      "path": "/hemmings/listings/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "metro",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "browse_category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "dealer",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "auction_id",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "min_year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "min_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "max_price",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "exotics",
+            "classics",
+            "muscle-cars",
+            "trucks-suv",
+            "motorcycles",
+            "performance-cars",
+            "restomods-customs"
+          ]
+        },
+        {
+          "name": "transmission_type",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "auto",
+            "manual"
+          ]
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "private_seller",
+            "dealer"
+          ]
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "excellent",
+            "fair",
+            "good",
+            "mint",
+            "project"
+          ]
+        },
+        {
+          "name": "listing_type",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "auction",
+            "hemmings_auctions_only",
+            "hemmings_auctions_no_reserve",
+            "hemmings_auctions_reserve_met",
+            "classified",
+            "make_offer"
+          ]
+        },
+        {
+          "name": "listing_status",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "available",
+            "sold"
+          ]
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "zip",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "distance",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "10",
+            "50",
+            "100",
+            "250",
+            "500",
+            "1500"
+          ]
+        },
+        {
+          "name": "images_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "prices_only",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recommended",
+            "most_popular",
+            "newest",
+            "oldest",
+            "price_asc",
+            "price_desc",
+            "year_asc",
+            "year_desc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "per_page",
+          "in": "query",
+          "type": "integer",
+          "enum": [
+            "30",
+            "60",
+            "90"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native Hemmings metro browse slug",
+          "in": "query",
+          "name": "metro",
+          "type": "string"
+        },
+        {
+          "description": "Native category-page slug distinct from the category facet",
+          "in": "query",
+          "name": "browse_category",
+          "type": "string"
+        },
+        {
+          "description": "Native dealer-page slug",
+          "in": "query",
+          "name": "dealer",
+          "type": "string"
+        },
+        {
+          "description": "Event id from hemmings-partner-auctions. Supports the first page only and must be used without other filters",
+          "in": "query",
+          "minimum": 1,
+          "name": "auction_id",
+          "type": "integer"
+        },
+        {
+          "description": "Search text",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "description": "Canonical Hemmings make slug from hemmings-catalog",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "description": "Canonical model slug under the selected make, from hemmings-catalog",
+          "in": "query",
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "description": "Exact year across all makes or within a selected make or model. Cannot be combined with year bounds",
+          "in": "query",
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "description": "Minimum model year",
+          "in": "query",
+          "name": "min_year",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum model year",
+          "in": "query",
+          "name": "max_year",
+          "type": "integer"
+        },
+        {
+          "description": "Minimum asking price in whole dollars",
+          "in": "query",
+          "name": "min_price",
+          "type": "integer"
+        },
+        {
+          "description": "Maximum asking price in whole dollars",
+          "in": "query",
+          "name": "max_price",
+          "type": "integer"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat for each native category",
+          "in": "query",
+          "items": {
+            "enum": [
+              "exotics",
+              "classics",
+              "muscle-cars",
+              "trucks-suv",
+              "motorcycles",
+              "performance-cars",
+              "restomods-customs"
+            ],
+            "type": "string"
+          },
+          "name": "category",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat for each native transmission type",
+          "in": "query",
+          "items": {
+            "enum": [
+              "auto",
+              "manual"
+            ],
+            "type": "string"
+          },
+          "name": "transmission_type",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat for each native seller type",
+          "in": "query",
+          "items": {
+            "enum": [
+              "private_seller",
+              "dealer"
+            ],
+            "type": "string"
+          },
+          "name": "seller_type",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat for each native condition",
+          "in": "query",
+          "items": {
+            "enum": [
+              "excellent",
+              "fair",
+              "good",
+              "mint",
+              "project"
+            ],
+            "type": "string"
+          },
+          "name": "condition",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat for each native buying format",
+          "in": "query",
+          "items": {
+            "enum": [
+              "auction",
+              "hemmings_auctions_only",
+              "hemmings_auctions_no_reserve",
+              "hemmings_auctions_reserve_met",
+              "classified",
+              "make_offer"
+            ],
+            "type": "string"
+          },
+          "name": "listing_type",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat for each native listing status",
+          "in": "query",
+          "items": {
+            "enum": [
+              "available",
+              "sold"
+            ],
+            "type": "string"
+          },
+          "name": "listing_status",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat the exact country labels from hemmings-filters, such as United States or Canada",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "country",
+          "type": "array"
+        },
+        {
+          "description": "ZIP or postal code for the location filter",
+          "in": "query",
+          "name": "zip",
+          "type": "string"
+        },
+        {
+          "description": "Distance in miles from zip. Requires zip",
+          "enum": [
+            10,
+            50,
+            100,
+            250,
+            500,
+            1500
+          ],
+          "in": "query",
+          "name": "distance",
+          "type": "integer"
+        },
+        {
+          "description": "Require a listing photo",
+          "in": "query",
+          "name": "images_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Require an advertised price",
+          "in": "query",
+          "name": "prices_only",
+          "type": "boolean"
+        },
+        {
+          "description": "Ordering by recommendation, popularity, listing date, current price, or model year",
+          "enum": [
+            "recommended",
+            "most_popular",
+            "newest",
+            "oldest",
+            "price_asc",
+            "price_desc",
+            "year_asc",
+            "year_desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "description": "Results per page",
+          "enum": [
+            30,
+            60,
+            90
+          ],
+          "in": "query",
+          "name": "per_page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-sold-classifieds": {
+      "id": "hemmings-sold-classifieds",
+      "method": "GET",
+      "path": "/hemmings/listings/sold",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-metros": {
+      "id": "hemmings-metros",
+      "method": "GET",
+      "path": "/hemmings/metros",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-museums": {
+      "id": "hemmings-museums",
+      "method": "GET",
+      "path": "/hemmings/museums",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword",
+          "in": "query",
+          "name": "keyword",
+          "type": "string",
+          "x-example": "tucker"
+        },
+        {
+          "description": "Museum name text",
+          "in": "query",
+          "name": "name",
+          "type": "string",
+          "x-example": "gilmore"
+        },
+        {
+          "description": "Featured-make facet value",
+          "in": "query",
+          "name": "make",
+          "type": "string",
+          "x-example": "Ford"
+        },
+        {
+          "description": "State facet value",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "MI"
+        },
+        {
+          "description": "Country facet value",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "GB"
+        },
+        {
+          "description": "Region facet value",
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "Midwest"
+        },
+        {
+          "description": "Page number starting at 1",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-museums-filters": {
+      "id": "hemmings-museums-filters",
+      "method": "GET",
+      "path": "/hemmings/museums/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "keyword",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "country",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "region",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Keyword",
+          "in": "query",
+          "name": "keyword",
+          "type": "string",
+          "x-example": "tucker"
+        },
+        {
+          "description": "Museum name text",
+          "in": "query",
+          "name": "name",
+          "type": "string",
+          "x-example": "gilmore"
+        },
+        {
+          "description": "Featured-make facet value",
+          "in": "query",
+          "name": "make",
+          "type": "string",
+          "x-example": "Ford"
+        },
+        {
+          "description": "State facet value",
+          "in": "query",
+          "name": "state",
+          "type": "string",
+          "x-example": "MI"
+        },
+        {
+          "description": "Country facet value",
+          "in": "query",
+          "name": "country",
+          "type": "string",
+          "x-example": "US"
+        },
+        {
+          "description": "Region facet value",
+          "in": "query",
+          "name": "region",
+          "type": "string",
+          "x-example": "Midwest"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-museum": {
+      "id": "hemmings-museum",
+      "method": "GET",
+      "path": "/hemmings/museums/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "museum_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Museum id from hemmings-museums",
+          "in": "query",
+          "name": "museum_id",
+          "required": true,
+          "type": "string",
+          "x-example": "12510"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-parts-filters": {
+      "id": "hemmings-parts-filters",
+      "method": "GET",
+      "path": "/hemmings/parts/filters",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sub_category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "listing_seller_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dealer",
+            "private_seller"
+          ]
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "New",
+            "New Old Stock",
+            "Refurbished",
+            "Used"
+          ]
+        },
+        {
+          "name": "is_buynow",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Part keyword scope",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "description": "Category slug from the native parts facets",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Subcategory slug from the selected category's facets. Requires category",
+          "in": "query",
+          "name": "sub_category",
+          "type": "string"
+        },
+        {
+          "description": "Make slug from the native parts facets",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "description": "Model slug from the selected make's facets. Requires make",
+          "in": "query",
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "description": "Seller ID from a published seller link",
+          "in": "query",
+          "name": "listing_seller_id",
+          "type": "string"
+        },
+        {
+          "description": "Seller type",
+          "enum": [
+            "dealer",
+            "private_seller"
+          ],
+          "in": "query",
+          "name": "seller_type",
+          "type": "string"
+        },
+        {
+          "description": "Part condition",
+          "enum": [
+            "New",
+            "New Old Stock",
+            "Refurbished",
+            "Used"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        },
+        {
+          "description": "True for Purchase Now, false for Other",
+          "in": "query",
+          "name": "is_buynow",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-part": {
+      "id": "hemmings-part",
+      "method": "GET",
+      "path": "/hemmings/parts/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "url",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published Hemmings part URL from parts search",
+          "in": "query",
+          "name": "url",
+          "required": true,
+          "type": "string",
+          "x-example": "https://www.hemmings.com/parts/item/other/all/1951-holley-carburetor/29071.html"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-parts": {
+      "id": "hemmings-parts",
+      "method": "GET",
+      "path": "/hemmings/parts/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sub_category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "listing_seller_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "seller_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "dealer",
+            "private_seller"
+          ]
+        },
+        {
+          "name": "condition",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "New",
+            "New Old Stock",
+            "Refurbished",
+            "Used"
+          ]
+        },
+        {
+          "name": "is_buynow",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recommended",
+            "date_new_to_old",
+            "date_old_to_new",
+            "price_low_to_high",
+            "price_high_to_low",
+            "price_shipping_low_to_high",
+            "price_shipping_high_to_low"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Part keyword search",
+          "in": "query",
+          "name": "q",
+          "type": "string"
+        },
+        {
+          "description": "Category slug from the native parts facets",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Subcategory slug from the selected category's facets",
+          "in": "query",
+          "name": "sub_category",
+          "type": "string"
+        },
+        {
+          "description": "Make slug from the native parts facets",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "description": "Model slug from the selected make's facets",
+          "in": "query",
+          "name": "model",
+          "type": "string"
+        },
+        {
+          "description": "Seller ID from a published seller link",
+          "in": "query",
+          "name": "listing_seller_id",
+          "type": "string"
+        },
+        {
+          "description": "Seller type",
+          "enum": [
+            "dealer",
+            "private_seller"
+          ],
+          "in": "query",
+          "name": "seller_type",
+          "type": "string"
+        },
+        {
+          "description": "Part condition",
+          "enum": [
+            "New",
+            "New Old Stock",
+            "Refurbished",
+            "Used"
+          ],
+          "in": "query",
+          "name": "condition",
+          "type": "string"
+        },
+        {
+          "description": "True for Purchase Now, false for Other",
+          "in": "query",
+          "name": "is_buynow",
+          "type": "boolean"
+        },
+        {
+          "description": "Published parts sort",
+          "enum": [
+            "recommended",
+            "date_new_to_old",
+            "date_old_to_new",
+            "price_low_to_high",
+            "price_high_to_low",
+            "price_shipping_low_to_high",
+            "price_shipping_high_to_low"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "One-based page number",
+          "in": "query",
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-price-guide": {
+      "id": "hemmings-price-guide",
+      "method": "GET",
+      "path": "/hemmings/price-guide",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "model",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Vehicle model year. Omit to include all years.",
+          "in": "query",
+          "maximum": 9999,
+          "minimum": 1,
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "description": "Exact price guide make value. Omit to include all makes.",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        },
+        {
+          "description": "Exact model value under the selected make. Requires make.",
+          "in": "query",
+          "name": "model",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "hemmings-price-guide-selectors": {
+      "id": "hemmings-price-guide-selectors",
+      "method": "GET",
+      "path": "/hemmings/price-guide/selectors",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "make",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact price guide make value, such as ford or abbott_detroit",
+          "in": "query",
+          "name": "make",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

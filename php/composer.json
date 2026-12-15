@@ -1,0 +1,46 @@
+{
+  "name": "crawlora/hemmings",
+  "description": "PHP client for Crawlora's hosted Hemmings API. Access collector vehicle classifieds, auctions, parts, price guides, dealers, and events.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "hemmings",
+    "hemmings-api",
+    "hemmings-scraper",
+    "hemmings-data",
+    "hemmings-collector-vehicle-classifieds",
+    "hemmings-auctions",
+    "hemmings-parts",
+    "hemmings-price-guides",
+    "hemmings-dealers",
+    "hemmings-events"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Hemmings\\": "src/Crawlora/Hemmings/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Hemmings\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=hemmings-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-hemmings",
+    "docs": "https://github.com/Crawlora-org/crawlora-hemmings/blob/main/php/README.md"
+  }
+}
